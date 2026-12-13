@@ -1,0 +1,67 @@
+---
+import '../styles/global.css';
+
+interface Props {
+	title: string;
+	description?: string;
+}
+
+const { title, description = 'A home for ideas, projects, and experiments.' } = Astro.props;
+const currentPath = Astro.url.pathname;
+const navigation = [
+	{ label: 'Home', href: '/' },
+	{ label: 'Projects', href: '/projects/' },
+	{ label: 'About', href: '/about/' },
+	{ label: 'Contact', href: '/contact/' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<meta name="description" content={description} />
+		<title>{title} — Synteir</title>
+	</head>
+	<body id="top">
+		<a class="skip-link" href="#main">Skip to content</a>
+		<div class="site-shell">
+			<header class="site-header">
+				<a class="wordmark" href="/" aria-label="Synteir home">synteir<span>.</span></a>
+				<nav aria-label="Main navigation">
+					{navigation.map(({ label, href }) => (
+						<a
+							href={href}
+							aria-current={currentPath === href ? 'page' : undefined}
+						>
+							{label}
+						</a>
+					))}
+				</nav>
+			</header>
+
+			<main id="main">
+				<slot />
+			</main>
+
+			<footer class="site-footer">
+				<a class="footer-note" href="mailto:hello@synteir.com">
+					Have a good one in mind?<br /><span>Let's talk.</span>
+				</a>
+				<div class="footer-bottom">
+					<p>© {new Date().getFullYear()} Synteir</p>
+					<div class="social-links" aria-label="Social links">
+						<a href="mailto:hello@synteir.com">Email</a>
+						<a href="https://www.linkedin.com/company/synteir/" target="_blank" rel="noreferrer">LinkedIn</a>
+						<a href="https://github.com/synteir" target="_blank" rel="noreferrer">GitHub</a>
+					</div>
+					<a class="back-to-top" href="#top">Back to top ↑</a>
+				</div>
+			</footer>
+		</div>
+	</body>
+</html>
